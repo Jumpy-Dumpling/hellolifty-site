@@ -20,9 +20,10 @@ document.querySelectorAll<HTMLFormElement>('[data-waitlist]').forEach((form) => 
     ev.preventDefault();
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail(MESSAGES.invalid_email);
+    const fixed = form.dataset.platform;
     const picked = boxes.filter((b) => b.checked).map((b) => b.value);
     // Not choosing means "tell me about both"; it is never a reason to turn someone away.
-    const platform = picked.length === 1 ? picked[0] : 'both';
+    const platform = fixed || (picked.length === 1 ? picked[0] : 'both');
 
     // A bot fills every field, including the hidden one. It is told it worked and nothing is sent.
     if ((form.elements.namedItem('company') as HTMLInputElement).value) return done(form, msg, platform);

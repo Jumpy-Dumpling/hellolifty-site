@@ -2,7 +2,7 @@ import { LINKS, TRIAL_DAYS, REFERRAL_TRIAL_DAYS, PRICE_MONTHLY, PRICE_YEARLY, PR
 
 /** The questions shown on the page and the ones in the page's FAQ structured data come from here, so they can never disagree. */
 export const homeFaq: [string, string][] = [
-  ['When does Lifty launch?', "Soon. Join the waitlist and you'll get one email the day it's available on the App Store and Google Play."],
+  ['Where can I get Lifty?', `Lifty is on the <a href="${LINKS.appStore}">App Store</a> now. An Android version is on the way: join the waitlist on this page and you'll get one email the day it's on Google Play.`],
   ['Is there a free version?', `Yes. Logging, your workout history, importing from Strong or Hevy, friends, challenges and the Apple Watch app are free for good. Premium adds the adaptive coach, training blocks, AI plans, plateau alerts and the full Studio. Every new account starts with ${TRIAL_DAYS} days of Premium and no card, or ${REFERRAL_TRIAL_DAYS} days if a friend invited you, then simply keeps the free version unless you upgrade.`],
   ['Do I need a password?', 'No. You sign in with Apple on iPhone or with Google on Android, so there is no password to make or lose. Apple lets you hide your email address from us.'],
   ['Will Lifty send me notifications?', 'Only the ones you choose. Reminders for your workouts, and, if you want them, a notification when a friend posts or when someone comments on or reacts to your post. Each has its own switch in Settings, and announcements from the Lifty team never send one.'],

@@ -19,6 +19,7 @@ export const SUPABASE_URL = 'https://wgnoggamuniednonmabq.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_NfDqiX95zXe6PI6RJhR8TA_AdqcWEDZ';
 
 export const LINKS = {
+  appStore: 'https://apps.apple.com/us/app/lifty-gym-logger-coach/id6830030281',
   terms: 'https://hellolifty.com/terms/',
   privacy: 'https://hellolifty.com/privacy/',
   studio: 'https://www.jumpydumpling.com',

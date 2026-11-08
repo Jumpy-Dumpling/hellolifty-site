@@ -1,6 +1,7 @@
 ---
 import Phone from './Phone.astro';
 import { url } from '../lib/url';
+import { LINKS } from '../lib/config';
 import type { Feature } from '../data/features';
 interface Props { feature: Feature }
 const { feature: f } = Astro.props;
@@ -13,7 +14,7 @@ const { feature: f } = Astro.props;
       <h1 class="hero-in" style="--i:1">{f.title}</h1>
       <p class="lede hero-in" style="--i:2">{f.lede}</p>
       <div class="ph-cta hero-in" style="--i:3">
-        <a class="btn btn-primary" href="#waitlist">Join the waitlist<i class="i i-arrow-forward"></i></a>
+        <a class="btn btn-primary" href={LINKS.appStore} target="_blank" rel="noopener"><i class="i i-logo-apple"></i>Download on the App Store</a>
         <a class="btn btn-ghost" href={url('pricing/')}>See pricing</a>
       </div>
     </div>

@@ -1,12 +1,12 @@
 import { url } from './url';
-import { PRICES } from './config';
+import { PRICES, LINKS } from './config';
 
 export const SITE_NAME = 'Lifty';
 export const SITE_URL = 'https://hellolifty.com';
 export const TAGLINE = 'Strength training that gets smarter with you';
 export const SITE_TITLE = 'Lifty: Strength Training App with AI Plans, Coach and Friends';
 export const SITE_DESCRIPTION =
-  'Lifty is a strength training app that builds your plan, logs every set in seconds and coaches you as you get stronger. Coming soon to iOS and Android.';
+  'Lifty is a strength training app that builds your plan, logs every set in seconds and coaches you as you get stronger. Free on the App Store, Android coming soon.';
 export const DEFAULT_OG = 'og/home.jpg';
 
 /** Absolute URL for a site path, honouring the configured site and base. */
@@ -31,15 +31,15 @@ export function baseGraph(site: URL | undefined) {
   ];
 }
 
-/** The app itself. Pre-launch, so the offers are pre-orders; the three prices are the real ones. */
+/** The app itself. Live on the App Store; the three prices are the real ones. */
 export function appGraph(site: URL | undefined) {
   const offer = (name: string, price: number, extra: Record<string, unknown> = {}) => ({
-    '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/PreOrder', url: abs('pricing/', site), ...extra,
+    '@type': 'Offer', name, price: price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: abs('pricing/', site), ...extra,
   });
   return {
-    '@type': 'SoftwareApplication', '@id': `${SITE_URL}/#app`, name: SITE_NAME, url: `${SITE_URL}/`,
+    '@type': 'SoftwareApplication', '@id': `${SITE_URL}/#app`, name: SITE_NAME, url: `${SITE_URL}/`, downloadUrl: LINKS.appStore, installUrl: LINKS.appStore,
     description: SITE_DESCRIPTION, applicationCategory: 'HealthApplication', applicationSubCategory: 'Strength training and workout tracker',
-    operatingSystem: 'iOS, Android', image: abs(DEFAULT_OG, site), publisher: { '@id': `${SITE_URL}/#organization` },
+    operatingSystem: 'iOS', image: abs(DEFAULT_OG, site), publisher: { '@id': `${SITE_URL}/#organization` },
     featureList: ['Fast set logging with a rest timer and plate calculator', 'AI-built workout plans and proven programs', 'Adaptive coach with written training reviews',
       'Progress analytics with plateau alerts, body measurements and progress photos', 'Training blocks with deload weeks booked ahead', 'Friends, a workout feed and a weekly leaderboard', 'Challenges', 'Lifty Studio for gym videos', 'Apple Watch app that works without the phone, lock screen widgets and Live Activity'],
     offers: [

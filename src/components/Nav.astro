@@ -1,6 +1,7 @@
 ---
 import { features } from '../data/features';
 import { url } from '../lib/url';
+import { LINKS } from '../lib/config';
 const path = Astro.url.pathname;
 const current = (p: string) => (path === p || path.startsWith(p) && p !== '/' ? 'current' : '');
 ---
@@ -14,7 +15,7 @@ const current = (p: string) => (path === p || path.startsWith(p) && p !== '/' ? 
         <a class={`nl ${current('/about/')}`} href={url('about/')}>About</a>
         <a class={`nl ${current('/contact/')}`} href={url('contact/')}>Contact</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#waitlist" data-waitlist-link>Join the waitlist</a>
+      <a class="btn btn-primary btn-sm" href={LINKS.appStore} target="_blank" rel="noopener">Get the app</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
     </div>
 
@@ -123,5 +124,5 @@ const current = (p: string) => (path === p || path.startsWith(p) && p !== '/' ? 
   <a class="row" href={url('pricing/')}>Pricing</a>
   <a class="row" href={url('about/')}>About</a>
   <a class="row" href={url('contact/')}>Contact</a>
-  <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+  <a class="btn btn-primary" href={LINKS.appStore} target="_blank" rel="noopener">Download on the App Store</a>
 </div>

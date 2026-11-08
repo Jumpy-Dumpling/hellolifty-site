@@ -1,19 +1,20 @@
 ---
 import WaitlistForm from './WaitlistForm.astro';
+import { LINKS } from '../lib/config';
 ---
 <section class="cta" id="waitlist">
   <div class="wrap">
     <div class="cta-panel reveal">
       <div class="cta-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
-      <span class="pill"><i class="dot"></i>Launching soon</span>
-      <h2>Be first in <span class="grad">line.</span></h2>
-      <p class="dim">Lifty is coming to iPhone and Android. Join the waitlist and we'll email you the moment it's ready to download.</p>
-      <div class="cta-form"><WaitlistForm source="footer" variant="cta" /></div>
-      <div class="stores">
-        <div class="store"><i class="i i-logo-apple"></i><div><small>Coming soon to the</small><b>App Store</b></div></div>
+      <span class="pill"><i class="dot"></i>Now on iPhone</span>
+      <h2>Start <span class="grad">lifting.</span></h2>
+      <p class="dim">Lifty is free to download on the App Store. On Android? Leave your email and we'll tell you the moment it's ready.</p>
+      <div class="stores" style="margin-top:36px">
+        <a class="store" href={LINKS.appStore} target="_blank" rel="noopener" data-appstore="cta"><i class="i i-logo-apple"></i><div><small>Download on the</small><b>App Store</b></div></a>
         <div class="store"><i class="i i-logo-google-playstore"></i><div><small>Coming soon to</small><b>Google Play</b></div></div>
       </div>
-      <p class="fine">One email when Lifty launches. We never share your address.</p>
+      <div class="cta-form"><WaitlistForm source="footer" variant="cta" /></div>
+      <p class="fine">One email when Lifty reaches Android. We never share your address.</p>
     </div>
   </div>
 </section>
